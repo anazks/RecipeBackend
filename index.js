@@ -3,8 +3,8 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 const db = require('./Config/Db');
-import userModel from './models/userModel';
-import Items from './models/Items';
+const userModel = require('./models/userModel');
+const Items  = require('./models/Items');
 dotenv.config(); // Load .env variables
 
 const app = express();
@@ -101,7 +101,8 @@ const videoList = [
     url: 'https://www.youtube.com/watch?v=a4uU7UZRkUc'
   }
 ];
-
+//let items = []
+// sugst me a best breakfast by using this items, [items]
 app.post('/api/Recipe', async (req, res) => {
   try {
     const { prompt } = req.body;
